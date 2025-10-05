@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* SciGenius Brand Colors */
+  --color-brand-dark: #08154A;
+  --color-brand-light-dark: #112269;
+  --color-brand-red: #ef4444;
+  --color-brand-blue: #00205B;
+  --color-brand-text: #f8fafc;
+  --color-brand-text-light: #94a3b8;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* SciGenius Dark Theme */
+  --background: #08154A;
+  --foreground: #f8fafc;
+  --card: #112269;
+  --card-foreground: #f8fafc;
+  --popover: #112269;
+  --popover-foreground: #f8fafc;
+  --primary: #ef4444;
+  --primary-foreground: #f8fafc;
+  --secondary: #00205B;
+  --secondary-foreground: #f8fafc;
+  --muted: #112269;
+  --muted-foreground: #94a3b8;
+  --accent: #ef4444;
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --border: rgba(248, 250, 252, 0.1);
+  --input: rgba(248, 250, 252, 0.1);
+  --ring: #ef4444;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: radial-gradient(ellipse at center, #112269 0%, #08154A 100%);
+    min-height: 100vh;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #08154A;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #ef4444;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #dc2626;
+  }
+}
+
+@layer components {
+  /* Glassmorphism effects */
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .glass-header {
+    @apply backdrop-blur-xl bg-brand-dark/80 border-b border-white/10;
+  }
+  
+  /* Glow effects */
+  .glow-red {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 32, 91, 0.3);
+  }
+  
+  .glow-red-hover:hover {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .glow-blue-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 32, 91, 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+  
+  /* Brand specific utilities */
+  .bg-brand-dark { background-color: #08154A; }
+  .bg-brand-light-dark { background-color: #112269; }
+  .bg-brand-red { background-color: #ef4444; }
+  .bg-brand-blue { background-color: #00205B; }
+  .text-brand-text { color: #f8fafc; }
+  .text-brand-text-light { color: #94a3b8; }
+  .border-brand-red { border-color: #ef4444; }
+  .border-brand-blue { border-color: #00205B; }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 2s infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+  }
+}
+
+/* RTL support */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}

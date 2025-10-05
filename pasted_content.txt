@@ -1,0 +1,98 @@
+Project Prompt: SciGenius (عبقري العلوم) - A Multi-faceted AI Assistant Platform with JavaScript
+1. Core Concept & Vision
+You are to build "SciGenius (عبقري العلوم)", a sophisticated, bilingual (English/Arabic) web application that serves as a multi-purpose AI-powered assistant. The platform will have a sleek, modern, dark-themed UI and will offer three distinct functionalities, each on its own view:
+Academic Research Copilot: Allows users to upload research papers (or other documents) and have an interactive chat session to ask questions, get summaries, and find related academic papers. This feature will leverage Google Search grounding for finding recent papers.
+Creative Prompt Generator: A tool for writers, artists, and creators. Users provide a simple topic, and the AI expands it into a detailed, evocative prompt suitable for generative AI image or text models.
+AI Interior Designer: A visual tool where users can upload a photo of a room, select a room type and a design style (e.g., Modern, Minimalist), and receive a photorealistic, redesigned image of their space.
+The entire application must be responsive, aesthetically pleasing, and provide a seamless user experience.
+2. Technical Stack & Setup
+Frontend Framework: React with JavaScript.
+
+AI Integration: Google Gemini API via the @google/genai library.
+Project Structure:
+index.html: The main entry point.
+
+
+components/: A directory for reusable React components.
+ResearchCopilot, PromptGenerator , InteriorDesigner : Components for each of the three main features.
+Shared : A home for common UI elements like spinners and SVG icons.
+AuthModal : A modal for user login/registration.
+services/geminiService : A module to encapsulate all API calls to the Gemini API.
+constants : For storing static data like UI text translations (i18n) and design styles.
+types : For JavaScript type definitions.
+env.js: A simple, user-configurable file to hold the Gemini API key.
+3. UI/UX & Design System
+Theme: Dark, futuristic, with glassmorphism effects (backdrop blur).
+Color Palette (to be configured in Tailwind):
+brand-dark: #08154A (Deep navy, main background)
+brand-light-dark: #112269 (Slightly lighter navy, for cards and containers)
+brand-red: #ef4444 (Vibrant red, for primary actions and accents)
+brand-blue: #00205B (A secondary blue, for user messages and highlights)
+brand-text: #f8fafc (Off-white, for primary text)
+brand-text-light: #94a3b8 (Slate gray, for secondary text and placeholders)
+Layout: Use a centered container (container mx-auto) for main content. The overall app structure should be a sticky header, a flexible main content area, and a footer.
+Typography: Use a clean, default sans-serif font. Headings should be bold and large (text-3xl), body text should be clear and readable.
+Effects:
+Glows: Use box-shadow to create subtle glows around interactive elements (e.g., shadow-glow-blue, shadow-glow-red).
+Blur: Use backdrop-blur-xl on the sticky header for a frosted glass effect.
+Gradients: Use a subtle radial-gradient on the main background for depth.
+Custom Scrollbar: Style the scrollbar to match the brand's dark theme.
+Logo: Create an SVG logo depicting a human head silhouette. The left half should be organic and filled with brand-blue, representing the human mind. The right half should be a perfect semi-circle filled with brand-red, with horizontal circuit lines and nodes, representing the machine/AI. Both halves are outlined in brand-text.
+4. Core Component Implementation
+A. Header & Footer
+Header:
+Should be sticky at the top with a backdrop-blur effect.
+Contains the Logo, app title "SciGenius", and navigation links for the three main views.
+The active navigation link should be highlighted in brand-red.
+Includes a language switcher button ("العربية" / "English").
+Includes a "Login / Register" button that opens the AuthModal. When logged in, this becomes a user icon with a dropdown containing a "Logout" option.
+Footer:
+Simple, clean design with a copyright notice.
+Includes a "Connect with us" section with social media icons (LinkedIn, Facebook, Telegram, Github) that link to external profiles.
+B. Internationalization (i18n)
+All user-facing strings must be stored in an i18n object in constants.
+The object should have keys for en (English) and ar (Arabic).
+The app must dynamically switch between languages based on user selection.
+When Arabic is selected, the entire UI must switch to Right-to-Left (RTL) mode by setting dir="rtl" on the <html> element.
+C. Authentication Modal (AuthModal )
+A modal overlay that appears when the "Login / Register" button is clicked.
+It should have two states: Login and Register, with a link to toggle between them.
+Fields: Email Address, Password.
+Buttons: A primary action button ("Login" or "Create Account") and a "Sign in with Google" button.
+For this implementation, the authentication is simulated. A successful login action will simply update the app's state to "authenticated".
+5. Feature Implementation Details
+A. Academic Research Copilot (ResearchCopilot)
+Initial View: A large, dashed-border drag-and-drop area inviting users to upload a file (.pdf, .txt, .md, images).
+File Upload: After a file is selected, the view transitions to a chat interface. A welcome box appears, stating the file is ready and showing three clickable suggestion buttons: "Summarize the abstract," "What are the key findings?," and "Find related papers."
+Chat UI:
+A scrollable message history area. User messages are styled in brand-blue and aligned to the right (left in RTL). Model responses are styled in brand-light-dark and aligned to the left (right in RTL).
+A text input at the bottom with a circular "Send" button. The input is disabled while the model is responding.
+Model Interaction (geminiService):
+Use the 'gemini-2.5-flash' model with a chat session (ai.chats.create).
+Implement sendMessageStream to stream the model's response token-by-token for a real-time typing effect.
+If the user clicks "Find related papers," call a separate function findRelatedPapers. This function uses ai.models.generateContent with the {googleSearch: {}} tool.
+Parse the text response from the search to extract paper details (title, authors, year, summary).
+Display the found papers in a visually appealing card format.
+Crucially, display the URLs from the groundingMetadata as "Sources" below the response.
+B. Creative Prompt Generator (PromptGenerator)
+UI: A simple, focused interface with a title, description, a multi-line textarea for the user's topic, and a large, prominent brand-red "Generate Prompt" button.
+Output: When a prompt is generated, it should appear below the button in a container styled like a code block (using a monospaced font).
+Copy Functionality: A "Copy" button should be present on the generated prompt container. When clicked, it copies the text to the clipboard and temporarily changes its label to "Copied!".
+Model Interaction (geminiService):
+Use the 'gemini-2.5-flash' model.
+The function generatePrompt will take the user's topic and the current language.
+Use a systemInstruction to guide the model's behavior, instructing it to act as an expert prompt engineer and to respond in the requested language.
+C. AI Interior Designer (InteriorDesigner)
+UI Layout: Organize the interface into a clear, three-step process.
+Step 1: Upload Photo: A drag-and-drop/file input area for the user's room photo. It must show a preview of the uploaded image.
+Step 2: Choose Room Type: A standard <select> dropdown with options like "Living Room," "Bedroom," "Kitchen," etc.
+Step 3: Pick a Style: Display a grid of design styles (e.g., Modern, Minimalist, Bohemian). Each style should be represented by a clickable preview image. The selected style should have a distinct visual highlight (e.g., a brand-red ring).
+Action: A large "Redesign Room" button that becomes active only after all three steps are completed.
+Loading State: On clicking "Redesign," a full-screen modal overlay should appear with a large spinner and a message like "Redesigning your room... this may take a moment." to manage user expectations.
+Output: Display the original ("Before") and the newly generated ("After") images side-by-side for easy comparison. The "After" image should have a "Download Design" button overlaid on it.
+Model Interaction (geminiService):
+Use the 'gemini-2.5-flash-image' model.
+The redesignImage function will construct a detailed text prompt combining the room type and selected style (e.g., "This is a photo of a Living Room. Completely redesign it in a Modern style...").
+The request must include both the user's image part and the text prompt part.
+The config must include responseModalities: [Modality.IMAGE, Modality.TEXT]
+The function must process the response to extract the generated image data and return it as a Base64 data URL. prepare all website
